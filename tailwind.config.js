@@ -25,7 +25,7 @@ export default {
       },
       fontFamily: {
         sans: [
-          "Inter",
+          '"Inter Variable"', // self-hosted font (imported in main.jsx)
           "ui-sans-serif",
           "system-ui",
           "-apple-system",

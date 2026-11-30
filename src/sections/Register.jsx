@@ -15,7 +15,7 @@ const GOOGLE_SHEET_WEB_APP_URL =
 const REQUEST_TIMEOUT_MS = 20000;
 
 // NEW: popup opens automatically this many milliseconds after the page loads
-const AUTO_OPEN_DELAY_MS = 2000;
+const AUTO_OPEN_DELAY_MS = 3000;
 
 // NEW: false = popup shows on every page load/refresh
 //      true  = popup shows only once per browser session (until the tab is closed)

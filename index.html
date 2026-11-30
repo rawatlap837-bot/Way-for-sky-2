@@ -9,33 +9,70 @@
       content="Apply for the WayForSky 100 Students Scholarship for DGCA Ground Classes. Merit-based selection. Registration fee ₹7,999."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Hero mascot: phones load the small file, desktops load the big one -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/background-mobile.webp"
+      type="image/webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/background.webp"
+      type="image/webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+
     <title>WayForSky | 100 Students DGCA Ground Classes Scholarship</title>
-    <!-- Meta Pixel Code -->
+
+    <!-- Meta Pixel Code (delayed so it does not slow down the first load) -->
     <script>
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
+      (function (w, d) {
+        if (w.fbq) return;
+
+        // Same event queue as the normal Pixel code
+        var n = (w.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        });
+        if (!w._fbq) w._fbq = n;
         n.push = n;
-        n.loaded = !0;
+        n.loaded = true;
         n.version = "2.0";
         n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      fbq("init", "2129040214417001");
-      fbq("track", "PageView");
+
+        // These are queued and sent as soon as fbevents.js loads
+        w.fbq("init", "2129040214417001");
+        w.fbq("track", "PageView");
+
+        var started = false;
+        function loadPixel() {
+          if (started) return;
+          started = true;
+          var s = d.createElement("script");
+          s.async = true;
+          s.src = "https://connect.facebook.net/en_US/fbevents.js";
+          d.head.appendChild(s);
+        }
+
+        // Load on the first touch, scroll, click or key press...
+        ["touchstart", "scroll", "pointerdown", "keydown"].forEach(
+          function (evt) {
+            w.addEventListener(evt, loadPixel, { once: true, passive: true });
+          },
+        );
+
+        // ...or 6 seconds after the page has finished loading
+        w.addEventListener("load", function () {
+          setTimeout(loadPixel, 6000);
+        });
+      })(window, document);
     </script>
     <!-- End Meta Pixel Code -->
   </head>
