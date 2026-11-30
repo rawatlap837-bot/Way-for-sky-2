@@ -5,14 +5,14 @@ import { links } from "../data/links.js";
 
 // Genuine Google review graphics from the public/reviews folder.
 const reviews = [
-  "/reviews/221d51f5-7c54-41aa-a2a3-1d02a30ec073.png",
-  "/reviews/85367112-e2cf-41a6-a205-0fe26e6555bc.png",
-  "/reviews/8b13bc50-307c-4161-a039-51b6716e98a9.png",
-  "/reviews/99f9b36d-cf65-4757-b52e-92d9738385ee.png",
-  "/reviews/b0f5bb8d-801b-4055-a8c9-dae48b486e8a.png",
-  "/reviews/b27b0789-d71e-49bb-87f6-4a464038e16b.png",
-  "/reviews/c49cc678-7daf-4a96-bb4c-63bebf490a17.png",
-  "/reviews/d32e0679-faea-47bc-929c-79e04dd57dca.png",
+  "/reviews/221d51f5-7c54-41aa-a2a3-1d02a30ec073.webp",
+  "/reviews/85367112-e2cf-41a6-a205-0fe26e6555bc.webp",
+  "/reviews/8b13bc50-307c-4161-a039-51b6716e98a9.webp",
+  "/reviews/99f9b36d-cf65-4757-b52e-92d9738385ee.webp",
+  "/reviews/b0f5bb8d-801b-4055-a8c9-dae48b486e8a.webp",
+  "/reviews/b27b0789-d71e-49bb-87f6-4a464038e16b.webp",
+  "/reviews/c49cc678-7daf-4a96-bb4c-63bebf490a17.webp",
+  "/reviews/d32e0679-faea-47bc-929c-79e04dd57dca.webp",
 ];
 
 function GoogleReviews() {

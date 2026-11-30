@@ -165,7 +165,7 @@ function Hero() {
 
         <div className="relative min-h-[520px]">
           <img
-            src="/background.png"
+            src="/background.webp"
             alt="Skymo, the WayForSky aviation mascot"
             className="absolute bottom-[-40px] right-[-18px] h-[590px] w-[590px] object-contain"
           />

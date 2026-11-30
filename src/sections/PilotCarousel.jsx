@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 const pilotNumbers = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 const pilotImages = pilotNumbers.map((num, idx) => ({
-  src: `/Pilots/pilot-${num}.jpeg`,
+  src: `/Pilots/pilot-${num}.webp`,
   alt: `WayForSky Scholarship Pilot ${idx + 1}`,
 }));
 
@@ -19,7 +19,7 @@ function PilotCarousel() {
     if (!track) return;
 
     let animId;
-    let speed = 0.5; // px per frame
+    let speed = 1; // px per frame
 
     const step = () => {
       if (!isDragging) {

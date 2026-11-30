@@ -14,6 +14,14 @@ const GOOGLE_SHEET_WEB_APP_URL =
 
 const REQUEST_TIMEOUT_MS = 20000;
 
+// NEW: popup opens automatically this many milliseconds after the page loads
+const AUTO_OPEN_DELAY_MS = 2000;
+
+// NEW: false = popup shows on every page load/refresh
+//      true  = popup shows only once per browser session (until the tab is closed)
+const SHOW_ONLY_ONCE_PER_SESSION = false;
+const AUTO_OPEN_STORAGE_KEY = "wfs-popup-auto-opened";
+
 const WHATSAPP_REDIRECT_URL = `https://wa.me/917019903800?text=${encodeURIComponent(
   "I want to know more about this scholarship."
 )}`;
@@ -32,8 +40,9 @@ const inputClass =
 
 // Text fields rendered in the form, in order.
 // `type: "datetime-local"` gets its minimum value added at render time.
+// NEW: autoFocus removed so the mobile keyboard does not cover the form when it pops up by itself
 const fields = [
-  { name: "fullName", label: "Name", type: "text", placeholder: "Your full name", maxLength: 80, autoFocus: true, autoComplete: "name" },
+  { name: "fullName", label: "Name", type: "text", placeholder: "Your full name", maxLength: 80, autoComplete: "name" },
   { name: "mobile", label: "Mobile number", type: "tel", placeholder: "10-digit mobile number", inputMode: "numeric", pattern: "[0-9]{10}", autoComplete: "tel" },
   { name: "email", label: "Email address", type: "email", placeholder: "Enter your email address", maxLength: 100, autoComplete: "email" },
   { name: "city", label: "City", type: "text", placeholder: "Your city", maxLength: 60, autoComplete: "address-level2" },
@@ -98,6 +107,23 @@ function createEventId() {
   return `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
+// NEW: safe sessionStorage helpers (storage can be blocked in some browsers)
+function wasAutoOpened() {
+  try {
+    return sessionStorage.getItem(AUTO_OPEN_STORAGE_KEY) === "1";
+  } catch (_error) {
+    return false;
+  }
+}
+
+function markAutoOpened() {
+  try {
+    sessionStorage.setItem(AUTO_OPEN_STORAGE_KEY, "1");
+  } catch (_error) {
+    // ignore
+  }
+}
+
 // Sends the form to the Apps Script and resolves only on a confirmed success.
 async function submitRegistration(form, eventId) {
   const payload = new URLSearchParams({
@@ -159,6 +185,18 @@ function Register() {
   }, []);
 
   const closePopup = useCallback(() => setIsOpen(false), []);
+
+  // NEW: open the popup automatically 2 seconds after the page loads
+  useEffect(() => {
+    if (SHOW_ONLY_ONCE_PER_SESSION && wasAutoOpened()) return undefined;
+
+    const timerId = setTimeout(() => {
+      openPopup();
+      if (SHOW_ONLY_ONCE_PER_SESSION) markAutoOpened();
+    }, AUTO_OPEN_DELAY_MS);
+
+    return () => clearTimeout(timerId);
+  }, [openPopup]);
 
   // Floating "Request Call" button opens the popup through this event.
   useEffect(() => {
@@ -347,7 +385,6 @@ function Register() {
                             inputMode={field.inputMode}
                             pattern={field.pattern}
                             autoComplete={field.autoComplete}
-                            autoFocus={field.autoFocus}
                             min={isLast ? minimumCounsellingTime : undefined}
                             required
                             className={inputClass}
