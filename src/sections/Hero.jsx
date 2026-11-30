@@ -1,6 +1,18 @@
 import Container from "../components/Container.jsx";
 import Button from "../components/Button.jsx";
 
+// If the main mascot file is missing, try the other format.
+// If that also fails, hide the image so the alt text never shows over the heading.
+function handleMascotError(event, fallbackSrc) {
+  const img = event.currentTarget;
+  if (img.dataset.fallbackTried) {
+    img.style.visibility = "hidden";
+    return;
+  }
+  img.dataset.fallbackTried = "1";
+  img.src = fallbackSrc;
+}
+
 // First section of the page (id="home").
 function Hero() {
   return (
@@ -8,6 +20,43 @@ function Hero() {
       id="home"
       className="relative isolate scroll-mt-20 overflow-hidden bg-white md:min-h-[620px] md:bg-[#f5f9fd]"
     >
+      {/* Shine + glow animation for the mobile Register button */}
+      <style>{`
+        .wfs-register-btn {
+          animation: wfs-glow 2.4s ease-in-out infinite;
+        }
+        .wfs-shine {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: 45%;
+          pointer-events: none;
+          background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+          transform: translateX(-120%) skewX(-20deg);
+          animation: wfs-shine 2.8s ease-in-out infinite;
+        }
+        .wfs-arrow {
+          display: inline-block;
+          animation: wfs-nudge 1.4s ease-in-out infinite;
+        }
+        @keyframes wfs-shine {
+          0% { transform: translateX(-120%) skewX(-20deg); }
+          55%, 100% { transform: translateX(320%) skewX(-20deg); }
+        }
+        @keyframes wfs-glow {
+          0%, 100% { box-shadow: 0 6px 14px rgba(10,60,176,0.25); }
+          50% { box-shadow: 0 8px 22px rgba(14,87,214,0.5); }
+        }
+        @keyframes wfs-nudge {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(4px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .wfs-register-btn, .wfs-shine, .wfs-arrow { animation: none; }
+        }
+      `}</style>
+
       {/* Soft background only for desktop */}
       <div className="absolute inset-0 hidden bg-[radial-gradient(circle_at_82%_42%,rgba(46,120,183,0.12),transparent_24%),linear-gradient(135deg,#f8fbfe_0%,#eef5fb_100%)] md:block" />
 
@@ -17,6 +66,7 @@ function Hero() {
             The left edge fades into the white page so there is no hard cut. */}
         <img
           src="/background.png"
+          onError={(event) => handleMascotError(event, "/background.webp")}
           alt="Skymo, the WayForSky aviation mascot"
           className="pointer-events-none absolute right-[-17px] top-[96px] z-0 h-[270px] w-[275px] max-w-none object-contain object-bottom"
           style={{
@@ -58,17 +108,21 @@ function Hero() {
         </p>
 
         {/* Buttons */}
-        <div className="absolute left-[18px] right-[18px] top-[362px] z-10 grid gap-[5px]">
+        <div className="absolute left-[18px] right-[18px] top-[358px] z-10 grid gap-[5px]">
           <a
             href="#register"
             onClick={(event) => {
               event.preventDefault();
               window.dispatchEvent(new Event("open-scholarship-popup"));
             }}
-            className="flex h-[37px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0a3cb0] to-[#0e57d6] text-[14px] font-bold text-white shadow-[0_6px_14px_rgba(10,60,176,0.25)]"
+            className="wfs-register-btn relative flex h-[42px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#0a3cb0] to-[#0e57d6] text-[14px] font-bold text-white transition-transform active:scale-[0.97]"
           >
-            Register For Scholarship
-            <span aria-hidden="true" className="text-[17px] leading-none">→</span>
+            <span className="relative z-10">Register For Scholarship</span>
+            <span aria-hidden="true" className="wfs-arrow relative z-10 text-[17px] leading-none">
+              →
+            </span>
+            {/* Moving shine */}
+            <span aria-hidden="true" className="wfs-shine" />
           </a>
 
           <a
@@ -166,6 +220,7 @@ function Hero() {
         <div className="relative min-h-[520px]">
           <img
             src="/background.webp"
+            onError={(event) => handleMascotError(event, "/background.png")}
             alt="Skymo, the WayForSky aviation mascot"
             className="absolute bottom-[-40px] right-[-18px] h-[590px] w-[590px] object-contain"
           />
