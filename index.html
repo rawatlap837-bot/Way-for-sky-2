@@ -10,21 +10,12 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Hero mascot: phones load the small file, desktops load the big one -->
-    <link
-      rel="preload"
-      as="image"
-      href="/background-mobile.webp"
-      type="image/webp"
-      media="(max-width: 767px)"
-      fetchpriority="high"
-    />
+    <!-- Hero mascot: preload for fast LCP -->
     <link
       rel="preload"
       as="image"
       href="/background.webp"
       type="image/webp"
-      media="(min-width: 768px)"
       fetchpriority="high"
     />
 

@@ -2,23 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import Section from "../components/Section.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 
-// Only the files that really exist in public/campus-optimized
-const imageFiles = [
-  "WhatsApp Image 2026-11-23 at 4.03.49 PM.webp",
-  "WhatsApp Image 2026-11-23 at 4.03.50 PM.webp",
-  "WhatsApp Image 2026-11-23 at 4.03.50 PM (1).webp",
-  "WhatsApp Image 2026-11-23 at 4.03.50 PM (2).webp",
-  "WhatsApp Image 2026-11-23 at 4.03.51 PM.webp",
-  "WhatsApp Image 2026-11-23 at 4.03.51 PM (2).webp",
-  "WhatsApp Image 2026-11-23 at 4.03.52 PM (2).webp",
-  "WhatsApp Image 2026-11-23 at 4.03.53 PM.webp",
-  "WhatsApp Image 2026-11-23 at 4.03.53 PM (1).webp",
-  "WhatsApp Image 2026-11-23 at 4.08.42 PM (2).webp",
-];
-
-// encodeURI makes the spaces in the file names safe for the browser
-const campusImages = imageFiles.map((name) =>
-  encodeURI(`/campus-optimized/${name}`)
+// Campus photos stored in public/campus-optimized
+const campusImages = Array.from({ length: 10 }, (_, i) =>
+  `/campus-optimized/campus-${i + 1}.webp`
 );
 
 const AUTOPLAY_MS = 4500;

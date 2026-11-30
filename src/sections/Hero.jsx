@@ -1,17 +1,6 @@
 import Container from "../components/Container.jsx";
 import Button from "../components/Button.jsx";
 
-// If the main mascot file is missing, try the other format.
-// If that also fails, hide the image so the alt text never shows over the heading.
-function handleMascotError(event, fallbackSrc) {
-  const img = event.currentTarget;
-  if (img.dataset.fallbackTried) {
-    img.style.visibility = "hidden";
-    return;
-  }
-  img.dataset.fallbackTried = "1";
-  img.src = fallbackSrc;
-}
 
 // First section of the page (id="home").
 function Hero() {
@@ -65,8 +54,7 @@ function Hero() {
         {/* Mascot on the road: right-anchored, sits behind the text.
             The left edge fades into the white page so there is no hard cut. */}
         <img
-          src="/background.png"
-          onError={(event) => handleMascotError(event, "/background.webp")}
+          src="/background.webp"
           alt="Skymo, the WayForSky aviation mascot"
           className="pointer-events-none absolute right-[-17px] top-[96px] z-0 h-[270px] w-[275px] max-w-none object-contain object-bottom"
           style={{
@@ -220,7 +208,6 @@ function Hero() {
         <div className="relative min-h-[520px]">
           <img
             src="/background.webp"
-            onError={(event) => handleMascotError(event, "/background.png")}
             alt="Skymo, the WayForSky aviation mascot"
             className="absolute bottom-[-40px] right-[-18px] h-[590px] w-[590px] object-contain"
           />
