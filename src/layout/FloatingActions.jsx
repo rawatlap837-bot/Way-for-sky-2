@@ -62,6 +62,17 @@ function SkymoIcon({ className = "" }) {
   );
 }
 
+function RegisterIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="currentColor"
+        d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v12h16V6H4Zm3 2h7v2H7V8Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"
+      />
+    </svg>
+  );
+}
+
 const actions = [
   {
     label: "WhatsApp",
@@ -98,44 +109,50 @@ const actions = [
 
 function FloatingActions() {
   return (
-    <nav
-      aria-label="Quick contact links"
-      className="fixed inset-x-0 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-50 mx-auto flex w-fit items-center justify-center gap-2.5 rounded-full border border-white/80 bg-white/95 px-3 py-2 shadow-[0_10px_26px_rgba(7,29,54,0.30)] backdrop-blur-md md:inset-x-auto md:bottom-5 md:right-3 md:mx-0 md:flex-col md:items-stretch md:gap-1.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none"
-    >
-      {actions.map((action) => {
-        const Icon = action.icon;
+    <>
+      <nav
+        aria-label="Quick contact links"
+        className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] right-2 z-50 flex w-fit flex-col items-end gap-1.5 md:bottom-5 md:right-3 md:gap-1.5"
+      >
+        {actions.map((action) => {
+          const Icon = action.icon;
 
-        return (
-          <a
-            key={action.label}
-            href={action.href}
-            aria-label={action.label}
-            onClick={(event) => {
-              if (action.href === "#register") {
-                event.preventDefault();
-                window.dispatchEvent(new Event("open-scholarship-popup"));
-              }
-            }}
-            className={`flex shrink-0 items-center justify-center rounded-full transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155b9b] md:justify-start md:gap-2 md:py-1 md:pl-1 md:pr-3 md:text-white md:shadow-md ${action.pill}`}
-            {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {/* 48px chip on phones, 30px on desktop */}
-            <span
-              className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full md:h-[30px] md:w-[30px] ${action.chip ?? ""}`}
+          return (
+            <a
+              key={action.label}
+              href={action.href}
+              aria-label={action.label}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155b9b] md:h-auto md:w-auto md:justify-start md:gap-2 md:py-1 md:pl-1 md:pr-3 md:text-white md:shadow-md ${action.pill}`}
+              {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <Icon
-                className={
-                  action.fill
-                    ? "h-full w-full"
-                    : "h-[34px] w-[34px] md:h-[18px] md:w-[18px]"
-                }
-              />
-            </span>
-            <span className="hidden text-xs font-bold md:inline">{action.label}</span>
-          </a>
-        );
-      })}
-    </nav>
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full md:h-[30px] md:w-[30px] ${action.chip ?? ""}`}
+              >
+                <Icon
+                  className={
+                    action.fill
+                      ? "h-full w-full"
+                      : "h-7 w-7 md:h-[18px] md:w-[18px]"
+                  }
+                />
+              </span>
+              <span className="hidden text-xs font-bold md:inline">{action.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <a
+        href="#register"
+        onClick={(event) => {
+          event.preventDefault();
+          window.dispatchEvent(new Event("open-scholarship-popup"));
+        }}
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-[60] flex h-12 w-[calc(100%-2rem)] max-w-[360px] -translate-x-1/2 items-center justify-center overflow-hidden whitespace-nowrap rounded-full border border-white/30 bg-gradient-to-r from-[#063d94] via-[#145fd5] to-[#2c82ed] px-4 text-[18px] font-extrabold leading-none tracking-wide text-white shadow-[0_12px_30px_rgba(21,91,155,0.48),inset_0_1px_0_rgba(255,255,255,0.55)] transition duration-200 before:pointer-events-none before:absolute before:inset-y-0 before:left-[-45%] before:w-[35%] before:-skew-x-12 before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:content-[''] hover:brightness-110 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155b9b] md:hidden"
+      >
+        Register Now
+      </a>
+    </>
   );
 }
 

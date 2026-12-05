@@ -124,13 +124,6 @@ function Hero() {
           </a>
         </div>
 
-        {/* Fine print */}
-        <p className="absolute left-[18px] right-[18px] top-[446px] z-10 text-center text-[9.5px] font-medium leading-[1.5] text-[#3b4a5e]">
-          ₹7,999 Programme Registration Fee <span className="mx-0.5">·</span>
-          Scholarship Selection Is Merit-Based <span className="mx-0.5">·</span>
-          Registration Does Not Guarantee Selection
-        </p>
-
         {/* 100 Scholarship card */}
         <div className="absolute left-[18px] right-[18px] top-[486px] z-10 flex h-[62px] items-center rounded-2xl border-2 border-[#f5d23a] bg-white px-3">
           <svg
@@ -187,11 +180,6 @@ function Hero() {
               Explore The Programme
             </Button>
           </div>
-
-          <p className="mt-4 max-w-[540px] text-xs leading-[1.45] text-[#758496]">
-            <strong className="font-bold">₹7,999 programme registration fee</strong> ·
-            Scholarship selection is merit-based · Registration does not guarantee selection
-          </p>
 
           <div className="mt-5 flex max-w-[470px] items-center rounded-2xl border border-[#f0bf36] bg-white/95 px-5 py-3 text-left shadow-[0_12px_30px_rgba(7,29,54,0.08)]">
             <svg viewBox="0 0 48 48" className="mr-3 h-11 w-11 shrink-0 text-navy" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">

@@ -10,11 +10,6 @@ const faqs = [
       "For students selected under the programme, the scholarship covers the six DGCA Ground Classes subjects, subject to the official scholarship terms.",
   },
   {
-    question: "Why is there a ₹7,999 registration fee?",
-    answer:
-      "The ₹7,999 is the programme registration and administration fee. It is not the ground-class tuition fee. Please read the official fee and refund terms before making payment.",
-  },
-  {
     question: "How are the 100 students selected?",
     answer:
       "Selection is merit-based and follows the assessment and eligibility criteria communicated by the WayForSky academy team.",
@@ -33,11 +28,6 @@ const faqs = [
     question: "Who can apply?",
     answer:
       "Students interested in a pilot career may submit an application. The academy team will explain the current eligibility and assessment criteria during the counselling call.",
-  },
-  {
-    question: "Is the ₹7,999 amount refundable?",
-    answer:
-      "Please review the official written fee and refund terms shared by WayForSky before making any payment. Do not pay to a personal account or unofficial contact.",
   },
   {
     question: "How can I verify WayForSky?",

@@ -100,19 +100,10 @@ function Scholarship() {
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#64778a]">
-              One-Time Programme Registration Fee
+              Programme Registration
             </span>
             <span className="rounded-full border border-[#f1bd32]/60 bg-[#fff9e6] px-2.5 py-0.5 text-[11px] font-extrabold text-[#8a6200]">
               100 Seats Only
-            </span>
-          </div>
-
-          <div className="mt-2 flex items-baseline gap-2.5">
-            <span className="text-5xl font-black tracking-tight text-navy">
-              ₹7,999
-            </span>
-            <span className="text-xs font-semibold text-[#64778a]">
-              / Registration &amp; Admin Fee
             </span>
           </div>
 
@@ -133,10 +124,7 @@ function Scholarship() {
           </ul>
 
           <p className="mb-5 rounded-xl border border-[#dce8f3] bg-[#f4f8fc] p-3.5 text-[12.5px] leading-relaxed text-[#42556b]">
-            <strong className="font-bold text-navy">Important:</strong> ₹7,999 is the
-            registration and administration fee only. It is not the tuition fee for the
-            six DGCA Ground Classes subjects. The scholarship covers those six subjects for
-            students selected under the official merit-based process.
+            <strong className="font-bold text-navy">Important:</strong> The registration and administration fee is required to secure your seat and initiate the scholarship process. It is not the tuition fee for the six DGCA Ground Classes subjects. The scholarship covers those six subjects for students selected under the official merit-based process.
           </p>
 
           <Button
@@ -145,7 +133,7 @@ function Scholarship() {
             rel="noopener noreferrer"
             className="w-full rounded-xl bg-gradient-to-r from-[#0a3cb0] to-[#1a5bd6] py-3.5 text-base font-extrabold text-white shadow-[0_10px_24px_rgba(10,60,176,0.3)] hover:brightness-110"
           >
-            Pay ₹7,999 &amp; Register Now
+            Register Now
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Button>
 
